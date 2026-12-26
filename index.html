@@ -28,33 +28,33 @@
 
     <section>
       <h2>What the game is</h2>
-      <p>Blind Sector is a free single-player arcade game. Version 0.5.0 introduces a 3D rescue experience: drive and fly through eight districts with a patient already on board, collect in-game coins, unlock craft and cosmetic items, and improve equipment. Coins are earned in gameplay or through optional rewarded advertising, not purchased for real money. There are <strong>no in-app purchases or subscriptions</strong>. Earlier 0.4.x releases use the original five-sector 2D evacuation game. This policy covers both versions; version-specific differences are identified below.</p>
+      <p>Blind Sector is a free single-player arcade game. Versions 0.5.0 and later introduce a 3D rescue experience: drive and fly through eight districts with a patient already on board, collect in-game coins, unlock craft and cosmetic items, and improve equipment. Coins are earned in gameplay or through optional rewarded advertising, not purchased for real money. There are <strong>no in-app purchases or subscriptions</strong>. Earlier 0.4.x releases use the original five-sector 2D evacuation game. This policy covers both versions; version-specific differences are identified below.</p>
     </section>
 
     <section>
       <h2>No account, no game server</h2>
       <p>Blind Sector has no account, no login and no registration. There is no server-side player profile, no leaderboard and no cloud save. Because there is no Blind Sector account, there is no account-deletion URL — see "Deletion and local storage" for what deletion means here.</p>
-      <p>The game itself is fully playable offline. Internet access is used for advertising, engine diagnostics and, in version 0.5.0 on Google Play, the Play Age Signals request described below. Gameplay progress is not sent to Goethe47, and we operate no game server.</p>
+      <p>The game itself is fully playable offline. Internet access is used for advertising, engine diagnostics and, in versions 0.5.0 and later on Google Play, the Play Age Signals request described below. Gameplay progress is not sent to Goethe47, and we operate no game server.</p>
     </section>
 
     <section>
       <h2>Data stored locally on your device</h2>
       <p>The following lives in the app's own storage on your device. Goethe47 operates no server, so Blind Sector does not send this data to us and we hold no copy of it. Android itself may still include it in a platform backup or a device transfer — see "Deletion and local storage" below:</p>
       <ul>
-        <li><strong>Game progress:</strong> in 0.4.x, route and survivor progress in five sectors. In 0.5.0, coins, delivered patients, rank and best distance, shifts, starting district, tasks, unlocked craft and styles, upgrades, and daily reward counts.</li>
-        <li><strong>Your settings</strong> — language, audio and display preferences appropriate to your version, including quality and hints in 0.5.0.</li>
+        <li><strong>Game progress:</strong> in 0.4.x, route and survivor progress in five sectors. In 0.5.0 and later, coins, delivered patients, rank and best distance, shifts, starting district, tasks, unlocked craft and styles, upgrades, and daily reward counts.</li>
+        <li><strong>Your settings</strong> — language, audio and display preferences appropriate to your version, including quality and hints in 0.5.0 and later.</li>
         <li><strong>Whether you have seen the opening comic.</strong></li>
         <li><strong>Your privacy age band</strong> — only which of three bands your answer fell into (under 13, 13–17, 18 or older). The exact age you set on the slider is not among the things stored here.</li>
         <li><strong>Your language choice</strong>, asked once on first launch.</li>
-        <li><strong>Your advertising choices</strong> — personalized or non-personalized ads, and the sale/share restriction, for adults who were offered that choice.</li>
-        <li><strong>Ad-pacing bookkeeping:</strong> in 0.5.0, time flown since an interstitial is saved locally across sessions. The current session's ad count and minimum interval are also used to avoid excessive full-screen advertising.</li>
+        <li><strong>Your advertising choices</strong> — saved consent version; from 0.5.1, whether you allow advertising-data processing, and separate personalization and sale/share choices for adults where applicable.</li>
+        <li><strong>Ad-pacing bookkeeping:</strong> in 0.5.0 and later, time flown since an interstitial is saved locally across sessions. The current session's ad count and minimum interval are also used to avoid excessive full-screen advertising.</li>
       </ul>
     </section>
 
     <section>
       <h2>Advertising actually included in the build</h2>
       <p>Blind Sector shows ads through exactly two components, both verified present in the shipped package: <strong>Unity LevelPlay</strong> (Unity's mediation SDK, <code>com.unity3d.ads-mediation:mediation-sdk</code>) running the <strong>Unity Ads</strong> network through its adapter (<code>unityads-adapter</code> plus <code>com.unity3d.ads:unity-ads</code>). No other advertising network's SDK or adapter is included.</p>
-      <p>In version 0.5.0, there are no banner ads. Two formats are used:</p>
+      <p>In versions 0.5.0 and later, there are no banner ads. Two formats are used:</p>
       <ul>
         <li><strong>Interstitial ads:</strong> only when leaving the result screen between shifts (never during driving or flying). They become eligible after at least three minutes of accumulated flight since the previous interstitial, subject to a minimum two-minute gap from any full-screen ad, a session cap, and restrictions after rewarded ads or a new rank.</li>
         <li><strong>Rewarded video ads:</strong> optional, initiated by the player. These can offer a second chance in a shift, double earned coins on the result screen, award a limited daily gift of in-game coins in the hangar, or let the player try a locked cosmetic item for one shift. Declining is free and normal progression remains available.</li>
@@ -78,16 +78,16 @@
 
     <section>
       <h2>Age band and advertising choices</h2>
-      <p>Before Blind Sector initializes the advertising SDK or requests a single advertisement, it asks your age on a plain local slider. Nothing is preselected: until you move it there is no value at all, and the screen cannot be dismissed without one. The number you choose exists only in that screen's temporary state — it is never saved, logged or sent anywhere — and only the band it falls into is stored. Blind Sector never asks for a date of birth.</p>
-      <p><strong>If you select under 13:</strong> the COPPA child flag is set for all supported ad networks, advertising consent is set to denied, and the sale/share restriction is enabled. You are not asked anything further and you cannot enable personalized ads.</p>
-      <p><strong>If you select 13–17:</strong> advertising consent is set to denied and the sale/share restriction is enabled, so you receive non-personalized advertising only. You are not asked anything further. The COPPA child flag is not set, because that flag is defined for under-13 users.</p>
-      <p><strong>If you select 18 or older:</strong> you are then asked two separate questions, each with a real choice and no dark pattern: whether you accept <strong>personalized advertising</strong>, and whether you want to <strong>restrict the sale or sharing of your personal data</strong>. Neither answer is preselected in your favour or ours.</p>
-      <p>These are product settings expressed through the ad SDK's privacy flags. Treating everyone under 18 conservatively is a deliberate choice; it is not a claim that every user under 18 is legally a child under COPPA, nor that this arrangement satisfies every jurisdiction's rules.</p>
-      <p>You can change all of it later at any time in <strong>Settings → Ads and data</strong>. Every recheck starts with nothing selected, and changing your band clears any earlier adult personalization choice, so an adult must choose again rather than inherit an old answer. Changes take effect the next time the app starts, because the ad SDK's privacy flags are applied before initialization.</p>
+      <p>Blind Sector asks your age on a local slider. No age is preselected; the screen requires an answer. The exact number is not saved or sent to Goethe47; only the age band is stored, not a date of birth.</p>
+      <p><strong>From version 0.5.1:</strong> the updated choice screens require a new answer even if you made choices in a previous release. While the local age is unknown, or if you select under 13, the game's advertising integration does not initialize the advertising SDK, request ads or display ads. The earlier Android early-start advertising initializer has been removed from the build.</p>
+      <p><strong>If you select 13–17:</strong> the game asks for separate permission to process data for advertising delivery and measurement. Refusing means playing without ads. If you agree, the app requests non-personalized ads only and applies sale/sharing restrictions and the advertising identifier opt-out. These settings are not a guarantee about the network's independent processing.</p>
+      <p><strong>If you select 18 or older:</strong> the same separate permission is required before the game initializes advertising. If you agree, you are asked separately about personalized advertising and restricting the sale or sharing of your personal data. Refusing advertising-data processing leaves the game playable without ads.</p>
+      <p>You can change your choices later in <strong>Settings → Ads and data</strong>. A new choice clears the earlier choices. If the SDK has already started, the game suppresses further ad requests and shows and destroys its ad objects after a change. The SDK itself cannot be unloaded from the running process; the new settings fully apply on the next launch. Withdrawal does not undo processing that already happened.</p>
+      <p><strong>Versions 0.4.x and 0.5.0:</strong> the earlier choice screens applied child-directed and sale/share restrictions for under-13 users and non-personalized settings for users aged 13–17, but did not separately ask them for permission to process advertising data or disable ads for them. Adult screens asked about personalization and sale/share. Earlier advertising libraries could also start before the in-game choice. Earlier releases do not have the same safeguards as 0.5.1.</p>
     </section>
 
     <section>
-      <h2>Google Play Age Signals (version 0.5.0)</h2>
+      <h2>Google Play Age Signals (version 0.5.0 and later)</h2>
       <p>On Android distributed through Google Play, the app integrates Google's Play Age Signals API, version 0.0.6. The app requests information from Google Play to support age-appropriate access and to handle applicable age verification, age-sharing and parental approval requirements. Google Play manages the request and its own processing. The app keeps only a coarse, temporary session status for required functionality; age bounds, a Google account, raw age signals and the install identifier returned by the API are not stored in the game or transmitted by the game to Goethe47. The app does not use those signals for advertising, targeting, personalization, analytics or profiling, and does not pass them to ad SDKs. The separately answered local age and advertising preference screens remain independent. If a required verification or approval is unresolved, the app can prevent departure from the hangar until the requirement is resolved. See <a href="https://developer.android.com/google/play/age-signals/overview" target="_blank" rel="noopener">Google Play Age Signals</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</p>
     </section>
 
@@ -103,14 +103,14 @@
 
     <section>
       <h2>Legal bases, where applicable</h2>
-      <p>What the app actually collects is this: the advertising SDK is not initialized and no ad is requested until the age screen is answered. An adult is then asked, separately and with nothing preselected, whether they accept personalized advertising and whether they want the sale or sharing of their data restricted. A user under 18 is not asked and receives non-personalized advertising with the sale/share restriction on.</p>
-      <p><strong>The limits of that, stated plainly.</strong> Blind Sector does not detect your country or region and does not currently run a consent management platform. In the EEA and the UK, storing or accessing information on a device for advertising purposes — including the technical delivery and measurement of an ad, not only its personalization — generally requires prior consent under Article 5(3) of the ePrivacy Directive and the UK ICO's guidance. Non-personalized advertising is not automatically exempt from that requirement. The screens described above are not presented as satisfying it for every user in every country, and a consent management platform is being integrated so that consent can be requested where local law requires it.</p>
-      <p>Where consent is validly given, it is the basis relied on. Limited processing needed for ad delivery, measurement, security and fraud prevention may rest on another basis available to Unity, subject to applicable law. This policy does not claim final legal compliance in every jurisdiction, and jurisdiction-specific review remains necessary.</p>
+      <p>Starting in 0.5.1, the game requires an affirmative advertising-data processing choice from users aged 13 or older before initializing advertising, and disables advertising for unknown ages, under-13 users and users who decline that choice. Personalization is a separate adult choice. Earlier releases did not have a separate advertising-data processing choice.</p>
+      <p>Blind Sector does not detect your country or region. The local choice screens are not a certified consent management platform. In the EEA and the UK, storing or accessing information on a device for advertising purposes, including technical delivery and measurement of non-personalized ads, generally requires prior consent under the applicable rules. The in-game choices are not presented as guaranteeing compliance with all applicable laws or advertising provider requirements; local requirements and network configurations require separate review.</p>
+      <p>Where consent is validly given, it is the basis relied on. Limited processing needed for security and fraud prevention may rest on another basis available to Unity, subject to applicable law. Engine diagnostics are separate as described above.</p>
     </section>
 
     <section>
       <h2>Google Play Data safety</h2>
-      <p>Three components in this build contribute to these categories: the <strong>Unity Ads</strong> network, the <strong>LevelPlay</strong> mediation SDK and Unity's <strong>developer data diagnostics</strong>. The game does not send its local gameplay profile to us. In version 0.5.0, Google Play also handles the Age Signals request described above, solely for age-appropriate functionality. Google requires this section and the Play Console declaration to agree; where they ever disagree, the Console declaration for the shipped version is the one to trust, and this page is corrected to match.</p>
+      <p>Three components in this build contribute to these categories: the <strong>Unity Ads</strong> network, the <strong>LevelPlay</strong> mediation SDK and Unity's <strong>developer data diagnostics</strong>. The game does not send its local gameplay profile to us. In versions 0.5.0 and later, Google Play also handles the Age Signals request described above, solely for age-appropriate functionality. Google requires this section and the Play Console declaration to agree; where they ever disagree, the Console declaration for the shipped version is the one to trust, and this page is corrected to match.</p>
       <ul>
         <li><strong>Approximate location</strong> — advertising or marketing; analytics; app functionality; fraud prevention, security and compliance.</li>
         <li><strong>Personal identifiers / user IDs</strong> — app functionality. These are Unity SDK identifiers, not a Blind Sector account.</li>
@@ -134,7 +134,7 @@
 
     <section>
       <h2>Data recipients</h2>
-      <p>Blind Sector integrates only <strong>Unity LevelPlay</strong> and the <strong>Unity Ads</strong> network directly; no other advertising network's SDK or adapter is present in the build. Unity also receives data through its engine diagnostics. In version 0.5.0, Google Play handles the separate Age Signals request as described above.</p>
+      <p>Blind Sector integrates only <strong>Unity LevelPlay</strong> and the <strong>Unity Ads</strong> network directly; no other advertising network's SDK or adapter is present in the build. Unity also receives data through its engine diagnostics. In versions 0.5.0 and later, Google Play handles the separate Age Signals request as described above.</p>
       <p>That is a statement about what this app contains, not a promise about what Unity does afterwards. Unity may pass data to its own service providers, advertising partners, demand sources and other recipients as described in Unity's policy, and advertising inventory may be sold to demand sources that Blind Sector neither chooses nor sees. Goethe47 has no visibility into and no control over those onward transfers beyond what Unity discloses.</p>
       <p>To exercise a right over data held in Unity's systems, contact Unity using the details in <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy" target="_blank" rel="noopener">their policy</a>, or write to Goethe47 at the address above and we will help route the request. Goethe47 chose and configured the advertising SDK in this app and does not disclaim responsibility for that choice merely because we run no server of our own.</p>
     </section>
@@ -157,11 +157,10 @@
 
     <section>
       <h2>Children</h2>
-      <p>Blind Sector is not directed to children. Its Google Play target audience is 13 and older, children are not among the selected age groups, and it is not enrolled in the Designed for Families programme. The under-13 band exists so that a child who reaches the game anyway is treated conservatively — COPPA flag set for every supported ad network, advertising consent denied, sale and sharing restricted — rather than being ignored.</p>
-      <p><strong>Why this section is detailed.</strong> The age screen means Blind Sector can end up with actual knowledge that a particular user is under 13. COPPA applies on that basis to a general-audience service, not only to a service directed at children, so the handling of that band is set out here in full rather than left implied.</p>
-      <p><strong>Advertising is not switched off for that band, and profiling is.</strong> A user marked as under 13 still sees advertisements, but only <em>contextual</em> ones — chosen from the app they are in rather than from anything about them. Before the SDK starts, Blind Sector marks the user as child-directed and opts out of the advertising identifier, so the Android advertising ID is not read for them and no persistent identifier is shared with third-party bidders.</p>
-      <p><strong>Persistent identifiers for a user in that band.</strong> Identifiers that remain available, principally the IP address, may be used for support for the internal operations of the service and for nothing else. Those permitted uses are: delivering an advertisement chosen from the context rather than from the user, limiting how often the same advertisement is shown, maintaining and analysing the functioning of the app and the advertising system, protecting the security and integrity of that system, detecting and preventing fraud, and complying with legal obligations.</p>
-      <p>In that mode the identifier is not used to build a profile of the user, to select advertising from their behaviour or interests, or to contact them. The measure preventing other uses is the COPPA flag itself, which Blind Sector sets before the SDK is initialized and which instructs every supported ad network to operate in its child-directed mode; Blind Sector requests no personalized advertising for that band under any circumstances, and the setting cannot be changed by the user without going through the age screen again. Enforcement of the restriction inside Unity's own systems is Unity's, described in Unity's policy.</p>
+      <p>Blind Sector is not directed to children. Its Google Play target audience is 13 and older; children are not among the selected age groups and the game is not enrolled in the Designed for Families programme.</p>
+      <p><strong>From version 0.5.1:</strong> if the local age band is unknown or the player is under 13, the game's advertising integration remains disabled. The game does not initialize the advertising SDK, request or display advertising for that band. The game remains playable. The separate engine diagnostics described above may still operate; the advertising choice does not control them.</p>
+      <p>Users aged 13–17 are not offered personalized ads. Starting in 0.5.1, they are also asked for permission to process advertising data; without permission, the game disables ads. The game applies restrictive privacy settings when that permission is given, but suitability of network settings for teenagers requires separate review.</p>
+      <p><strong>Earlier versions 0.4.x and 0.5.0:</strong> these did not disable advertising for under-13 users. They applied child-directed, non-personalized and sale/share restrictions rather than disabling the SDK. Advertisements could still be delivered using contextual information, and the advertising provider may have processed technical identifiers for its own operations as described in Unity's policy. The 0.5.1 safeguards do not change the behavior of older installed releases.</p>
     </section>
 
     <section>
@@ -176,7 +175,7 @@
 
     <section>
       <h2>Changes to this policy</h2>
-      <p>This policy is updated when the app or its advertising configuration changes, including before any new advertising network is added. The 0.5.0 provisions apply when that version is installed; they do not change the behavior of older releases. Material changes appear here with a new "Last updated" date.</p>
+      <p>This policy is updated when the app or its advertising configuration changes, including before any new advertising network is added. The 0.5.1 provisions apply when that version is installed; they do not change the behavior of older releases. Material changes appear here with a new "Last updated" date.</p>
     </section>
 
     <p class="footer">
